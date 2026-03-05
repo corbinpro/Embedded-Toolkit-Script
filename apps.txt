@@ -1,0 +1,111 @@
+========================================================================
+  SANITIZED PUBLIC APPLICATION INVENTORY
+  Generated: 2026-03-05
+  Scope: Embedded Toolkit public repo
+========================================================================
+
+########################################################################
+# CORE REPO PACKAGES (APT/PACMAN EQUIVALENTS)
+########################################################################
+
+arduino
+btop
+build-essential / base-devel
+cmake
+curl
+fd-find / fd
+flatpak
+gdb
+git
+gnuplot
+gnuradio
+hackrf
+hunspell-en-us / hunspell-en_us
+ibus
+ibus-libpinyin
+img2pdf
+lm-sensors / lm_sensors
+mpv
+nano
+ncdu
+neovim
+npm
+openarena
+openssh-client / openssh
+picocom
+pipewire-audio
+pipewire-pulse
+pipx
+podman
+python3-full / python
+python3-pip / python-pip
+python3-venv / python-virtualenv
+qt6-base-dev / qt6-base
+qt6-serialport-dev / qt6-serialport
+qt6-svg-dev / qt6-svg
+ranger
+rtl-sdr
+rustup
+screen
+snapd
+tmux
+traceroute
+vim
+vlc
+wavemon
+wget
+wireplumber
+xfce4
+xfce4-goodies
+xfce4-terminal
+xorg
+yt-dlp
+zstd
+
+########################################################################
+# THIRD-PARTY / EXTRA TOOLING (OPTIONAL)
+########################################################################
+
+code                      # VS Code
+signal-desktop            # Signal Desktop
+mullvad-vpn               # Mullvad VPN
+google-chrome-stable      # Google Chrome
+
+########################################################################
+# STANDALONE / WEB INSTALLS
+########################################################################
+
+nvim (official binary tarball)
+ollama
+tgpt
+h-m-m
+
+########################################################################
+# NPM GLOBALS
+########################################################################
+
+wrangler
+mapscii
+
+########################################################################
+# PYTHON / PIPX
+########################################################################
+
+numpy
+
+########################################################################
+# BUILD-FROM-SOURCE / HARDWARE TOOLING
+########################################################################
+
+serialplot
+thinkfan-ui
+urh
+
+########################################################################
+# REMOVED FROM PUBLIC VERSION
+########################################################################
+
+- All private aliases/hosts/passwords/API keys
+- All personal database connection strings
+- All personal machine-identifying entries
+- All gaming entries except openarena

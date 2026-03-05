@@ -1,0 +1,151 @@
+Embedded Toolkit Terminal Reference
+==================================
+
+General
+- Install local .deb: sudo dpkg --install <file.deb>
+- Force quit process: sudo kill -9 <pid>
+
+screen Quick Commands (serial monitor/multiplexer)
+- List serial devices: sudo dmesg | grep tty
+- Open serial session: screen /dev/ttyACM0 115200
+- Detach without killing: Ctrl+a then d
+- Reattach session: screen -r
+- List sessions: screen -ls
+- Kill current window: Ctrl+a then k
+
+mpremote Quick Commands (micropython dev file/shell tool, works well with pico)
+- List connected devices: mpremote devs
+- Connect by index: mpremote a<device_number>
+- List board files: mpremote ls
+- Copy file to board: mpremote cp main.py :main.py
+- Copy file from board: mpremote cp :main.py main.py
+- Open REPL: mpremote repl
+- Run a script on board: mpremote run <script.py>
+
+Neovim + LazyVim
+- Run Neovim: nvim
+- Lazy sync: nvim --headless "+Lazy! sync" +qa
+- Lazy health: nvim --headless "+checkhealth lazy" +qa
+
+XFCE Keyboard Shortcut Key
+- Super+t: open terminal
+- Super+Tab: cycle windows
+- Super+w: close window
+- Super+e: move window
+- Super+r: resize window
+- Super+1..7: switch workspace
+- Super+Shift+1..7: move window to workspace
+- Super+Arrow: tile window (up/down/left/right)
+- Super+PageUp: tile top-left
+- Super+PageDown: tile top-right
+- Super+Shift+Left: tile bottom-left
+- Super+Shift+Right: tile bottom-right
+
+System Utilities
+- Monitor: btop
+- Network quality: wavemon
+- GPU metrics (Intel): sudo intel_gpu_top
+
+Podman Quick Commands
+- Pull image: podman pull <image>
+- List images: podman images
+- Run interactive container: podman run --rm -it <image> /bin/bash
+- Run with host networking: podman run --rm --network host <image>
+- List containers: podman ps -a
+- Stop container: podman stop <container_id_or_name>
+- Remove container: podman rm <container_id_or_name>
+- Remove image: podman rmi <image>
+- View logs: podman logs <container_id_or_name>
+
+tmux Quick Commands
+- Start new session: tmux new -s <session_name>
+- List sessions: tmux ls
+- Attach session: tmux attach -t <session_name>
+- Detach from session: Ctrl+b then d
+- Rename session: Ctrl+b then $
+- New window: Ctrl+b then c
+- Switch windows: Ctrl+b then n / p
+- Split pane vertical: Ctrl+b then %
+- Split pane horizontal: Ctrl+b then "
+- Move between panes: Ctrl+b then arrow keys
+- Close pane/window: exit in pane or Ctrl+b then &
+
+Ranger Quick Commands
+- Start ranger: ranger
+- Open file / enter directory: Enter or l
+- Go up directory: h
+- Move cursor: j / k
+- Toggle hidden files: zh
+- Copy (yank): yy
+- Cut (move): dd
+- Paste: pp
+- Rename: cw
+- Create file: touch <name> (command mode with :)
+- Create directory: mkdir <name> (command mode with :)
+- Search in current directory: /pattern
+- Bookmark current dir: m<letter> then jump with  <letter> 
+
+nvim Quick Commands
+- Open file: nvim <file>
+- Open at line: nvim +<line> <file>
+- Save file: :w
+- Quit: :q
+- Save and quit: :wq
+- Force quit: :q!
+- Find in file: /pattern
+- Find and replace: :%s/old/new/g
+- Open file explorer: :Ex
+- LazyVim sync: :Lazy sync
+- Check health: :checkhealth
+- Normal mode: Esc
+- Insert mode: i (before cursor), a (after cursor), o (new line below)
+- Move cursor: h j k l
+- Move by word: w / b
+- Line start/end: 0 / $
+- File top/bottom: gg / G
+- Delete char: x
+- Delete word: dw
+- Delete line: dd
+- Yank (copy) line: yy
+- Yank selection: v then move, then y
+- Paste after/before cursor: p / P
+- Undo / redo: u / Ctrl+r
+- Visual mode: v (char), V (line), Ctrl+v (block)
+- Indent line/selection: >> / <<
+- Repeat last change: .
+
+Ollama Quick Commands (models: https://ollama.com/library)
+- Start Ollama service (if needed): ollama serve
+- List local models: ollama list
+- Pull a model: ollama pull qwen2.5-coder:7b
+- Run a model: ollama run qwen2.5-coder:7b
+- Remove a model: ollama rm qwen2.5-coder:7b
+- Show running models: ollama ps
+- Stop running model/session: Ctrl+c in the running terminal
+
+GCC Quick Commands
+- Compile C file: gcc main.c -o main
+- Compile with warnings: gcc -Wall -Wextra -Wpedantic main.c -o main
+- Debug build: gcc -g -O0 main.c -o main
+- Optimized build: gcc -O2 main.c -o main
+- Include headers path: gcc -Iinclude main.c -o main
+- Link math library: gcc main.c -lm -o main
+- Build multiple files: gcc src/*.c -o app
+- Run output: ./main
+
+Media / Conversion
+- yt-dlp audio: yt-dlp -x --audio-format mp3 <video_url>
+- yt-dlp video: yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" --merge-output-format mp4 <video_url>
+- Convert image to pdf: img2pdf -o <output.pdf> <input.png>
+
+Virtual Environments
+- Create: python3 -m venv venv
+- Activate: source venv/bin/activate
+- Deactivate: deactivate
+
+QEMU/KVM Quick Commands
+- Start libvirt: sudo systemctl start libvirtd
+- List VMs: virsh list --all
+- Start VM: virsh start <name>
+- Shutdown VM: virsh shutdown <name>
+- Open viewer: virt-viewer <name>
