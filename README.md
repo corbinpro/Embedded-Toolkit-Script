@@ -63,7 +63,6 @@ SUPPORTED DISTROS
 -----------------
 
 - Debian / Ubuntu / Linux Mint (via `apt`)
-- Arch / Manjaro (via `pacman`)
 
 OVERALL INSTALL FLOW
 --------------------
@@ -71,7 +70,7 @@ OVERALL INSTALL FLOW
 The script does the following:
 
 1. Detects target user and prepares `~/embedded-toolkit` logs.
-2. Asks package manager (`apt` or `pacman`).
+2. Uses `apt` package manager.
 3. Optionally applies XFCE shortcut/theme XML files.
 4. Installs core packages.
 5. Installs Neovim from official binary + configures LazyVim.
@@ -83,44 +82,44 @@ The script does the following:
 INSTALL INVENTORY (EVERYTHING THE SCRIPT INSTALLS/CONFIGURES)
 --------------------------------------------------------------
 
-Core packages (APT/Pacman equivalents)
---------------------------------------
+Core packages (APT)
+-------------------
 
 - arduino
 - btop
-- build-essential / base-devel
+- build-essential
 - cmake
 - curl
-- fd-find / fd
+- fd-find
 - flatpak
 - gdb
 - git
 - gnuplot
 - gnuradio
 - hackrf
-- hunspell-en-us / hunspell-en_us
+- hunspell-en-us
 - ibus
 - ibus-libpinyin
 - img2pdf
-- lm-sensors / lm_sensors
+- lm-sensors
 - mpv
 - nano
 - ncdu (terminal cleaning tool, delete trash by size)
 - neovim
 - npm
 - openarena (cool game from 2008 runs on almost anything)
-- openssh-client / openssh
+- openssh-client
 - picocom
 - pipewire-audio
 - pipewire-pulse
 - pipx
 - podman (open source replacement for docker due to paywall)
-- python3-full / python
-- python3-pip / python-pip
-- python3-venv / python-virtualenv
-- qt6-base-dev / qt6-base
-- qt6-serialport-dev / qt6-serialport
-- qt6-svg-dev / qt6-svg
+- python3-full
+- python3-pip
+- python3-venv
+- qt6-base-dev
+- qt6-serialport-dev
+- qt6-svg-dev
 - ranger (terminal based file manager)
 - rtl-sdr
 - rustup
@@ -136,7 +135,7 @@ Core packages (APT/Pacman equivalents)
 - xfce4
 - xfce4-goodies
 - xfce4-terminal
-- xorg / xorg-server
+- xorg
 - yt-dlp
 - zstd
 
@@ -198,7 +197,6 @@ Privilege model:
 Package management:
 
 - Debian/Ubuntu/Mint: `sudo apt update` then `sudo apt install <pkg>`
-- Arch/Manjaro: `sudo pacman -S <pkg>`
 
 Logs and troubleshooting:
 

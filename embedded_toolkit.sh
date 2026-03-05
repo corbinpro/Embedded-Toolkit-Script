@@ -87,15 +87,8 @@ if [ "$(id -u)" -ne 0 ]; then
   trap 'kill "$KEEPALIVE_PID" 2>/dev/null' EXIT
 fi
 
-echo "Select package manager:"
-echo "  1) apt (Debian/Ubuntu/Mint)"
-echo "  2) pacman (Arch/Manjaro)"
-read -rp "Choice [1/2]: " PM_CHOICE
-case "$PM_CHOICE" in
-  1) PKG_MANAGER="apt" ;;
-  2) PKG_MANAGER="pacman" ;;
-  *) echo "Invalid choice."; exit 1 ;;
-esac
+PKG_MANAGER="apt"
+echo "Using package manager: apt (Debian/Ubuntu/Mint)"
 
 echo "Apply XFCE config files (keyboard shortcuts + terminal theme)?"
 read -rp "[Y/n]: " XFCE_APPLY_INPUT
@@ -107,44 +100,25 @@ esac
 pkg_install() {
   local pkg="$1"
   echo "  -> Installing $pkg"
-  if [ "$PKG_MANAGER" = "apt" ]; then
-    if sudo apt-get install -y "$pkg"; then
-      log_ok
-    else
-      log_fail "pkg-manager" "$pkg" "apt install failed"
-    fi
+  if sudo apt-get install -y "$pkg"; then
+    log_ok
   else
-    if sudo pacman -S --noconfirm --needed "$pkg"; then
-      log_ok
-    else
-      log_fail "pkg-manager" "$pkg" "pacman install failed"
-    fi
+    log_fail "pkg-manager" "$pkg" "apt install failed"
   fi
 }
 
 echo ""
 echo "[1/6] Installing core packages"
-if [ "$PKG_MANAGER" = "apt" ]; then
-  sudo apt-get update
-  CORE_PACKAGES=(
-    arduino btop build-essential cmake curl fd-find flatpak gdb git gnuplot
-    gnuradio hackrf hunspell-en-us ibus ibus-libpinyin img2pdf lm-sensors
-    mpv nano ncdu neovim npm openarena openssh-client picocom pipewire-audio
-    pipewire-pulse pipx podman python3-full python3-pip python3-venv qt6-base-dev
-    qt6-serialport-dev qt6-svg-dev ranger rtl-sdr rustup screen snapd tmux
-    traceroute vim vlc wavemon wget wireplumber xfce4 xfce4-goodies xfce4-terminal
-    xorg yt-dlp zstd
-  )
-else
-  CORE_PACKAGES=(
-    arduino base-devel btop cmake curl fd flatpak gdb git gnuplot gnuradio
-    hackrf hunspell-en_us ibus ibus-libpinyin img2pdf lm_sensors mpv nano
-    ncdu neovim npm openarena openssh picocom pipewire-audio pipewire-pulse pipx
-    podman python python-pip python-virtualenv qt6-base qt6-serialport qt6-svg
-    ranger rtl-sdr rustup screen tmux traceroute vim vlc wavemon wget wireplumber
-    xfce4 xfce4-goodies xfce4-terminal xorg-server yt-dlp zstd
-  )
-fi
+sudo apt-get update
+CORE_PACKAGES=(
+  arduino btop build-essential cmake curl fd-find flatpak gdb git gnuplot
+  gnuradio hackrf hunspell-en-us ibus ibus-libpinyin img2pdf lm-sensors
+  mpv nano ncdu neovim npm openarena openssh-client picocom pipewire-audio
+  pipewire-pulse pipx podman python3-full python3-pip python3-venv qt6-base-dev
+  qt6-serialport-dev qt6-svg-dev ranger rtl-sdr rustup screen snapd tmux
+  traceroute vim vlc wavemon wget wireplumber xfce4 xfce4-goodies xfce4-terminal
+  xorg yt-dlp zstd
+)
 for pkg in "${CORE_PACKAGES[@]}"; do
   pkg_install "$pkg"
 done

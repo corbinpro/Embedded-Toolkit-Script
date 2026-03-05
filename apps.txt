@@ -5,44 +5,44 @@
 ========================================================================
 
 ########################################################################
-# CORE REPO PACKAGES (APT/PACMAN EQUIVALENTS)
+# CORE REPO PACKAGES (APT)
 ########################################################################
 
 arduino
 btop
-build-essential / base-devel
+build-essential
 cmake
 curl
-fd-find / fd
+fd-find
 flatpak
 gdb
 git
 gnuplot
 gnuradio
 hackrf
-hunspell-en-us / hunspell-en_us
+hunspell-en-us
 ibus
 ibus-libpinyin
 img2pdf
-lm-sensors / lm_sensors
+lm-sensors
 mpv
 nano
 ncdu
 neovim
 npm
 openarena
-openssh-client / openssh
+openssh-client
 picocom
 pipewire-audio
 pipewire-pulse
 pipx
 podman
-python3-full / python
-python3-pip / python-pip
-python3-venv / python-virtualenv
-qt6-base-dev / qt6-base
-qt6-serialport-dev / qt6-serialport
-qt6-svg-dev / qt6-svg
+python3-full
+python3-pip
+python3-venv
+qt6-base-dev
+qt6-serialport-dev
+qt6-svg-dev
 ranger
 rtl-sdr
 rustup
