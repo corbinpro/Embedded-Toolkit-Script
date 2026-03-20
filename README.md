@@ -74,10 +74,9 @@ The script does the following:
 3. Optionally applies XFCE shortcut/theme XML files.
 4. Installs core packages.
 5. Installs Neovim from official binary + configures LazyVim.
-6. Writes alias block to `.bashrc`.
-7. Copies `terminal-template.txt` to `~/terminal.txt`.
-8. Writes theme/config files for nvim, tmux, ranger, btop.
-9. Verifies LazyVim setup and logs failures clearly.
+6. Copies `terminal-template.txt` to `~/terminal.txt`.
+7. Writes theme/config files for nvim, tmux, ranger, btop.
+8. Verifies LazyVim setup and logs failures clearly.
 
 INSTALL INVENTORY (EVERYTHING THE SCRIPT INSTALLS/CONFIGURES)
 --------------------------------------------------------------
@@ -98,9 +97,12 @@ Core packages (APT)
 - gnuradio
 - hackrf
 - hunspell-en-us
+- intel-gpu-tools
 - ibus
 - ibus-libpinyin
 - img2pdf
+- libvirt-clients
+- libvirt-daemon-system
 - lm-sensors
 - mpv
 - nano
@@ -117,6 +119,8 @@ Core packages (APT)
 - python3-full
 - python3-pip
 - python3-venv
+- qemu-system
+- qemu-utils
 - qt6-base-dev
 - qt6-serialport-dev
 - qt6-svg-dev
@@ -138,6 +142,14 @@ Core packages (APT)
 - xorg
 - yt-dlp
 - zstd
+- virt-viewer
+- virtinst
+
+Additional tools installed by the script
+----------------------------------------
+
+- `mpremote` (installed via `pipx`)
+- `ollama` (installed via official install script)
 
 Config files written by the script
 ----------------------------------

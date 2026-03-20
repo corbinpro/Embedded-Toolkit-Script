@@ -112,16 +112,36 @@ echo "[1/6] Installing core packages"
 if sudo apt-get update; then
   CORE_PACKAGES=(
     arduino btop build-essential cmake curl fd-find flatpak gdb git gnuplot
-    gnuradio hackrf hunspell-en-us ibus ibus-libpinyin img2pdf lm-sensors
+    gnuradio hackrf hunspell-en-us ibus ibus-libpinyin img2pdf intel-gpu-tools
+    libvirt-clients libvirt-daemon-system lm-sensors
     mpv nano ncdu neovim npm openarena openssh-client picocom pipewire-audio
     pipewire-pulse pipx podman python3-full python3-pip python3-venv qt6-base-dev
-    qt6-serialport-dev qt6-svg-dev ranger rtl-sdr rustup screen snapd tmux
+    qemu-system qemu-utils qt6-serialport-dev qt6-svg-dev ranger rtl-sdr rustup
+    screen snapd tmux
     traceroute vim vlc wavemon wget wireplumber xfce4 xfce4-goodies xfce4-terminal
-    xorg yt-dlp zstd
+    xorg yt-dlp zstd virt-viewer virtinst
   )
   for pkg in "${CORE_PACKAGES[@]}"; do
     pkg_install "$pkg"
   done
+
+  echo "  -> Installing mpremote (pipx)"
+  if run_as_target_user pipx install --force mpremote >> "$LOG_FILE" 2>&1; then
+    log_ok
+  else
+    log_fail "pipx" "mpremote" "pipx install failed"
+  fi
+
+  echo "  -> Installing ollama"
+  if command -v ollama >/dev/null 2>&1; then
+    echo "  [OK] ollama already installed"
+  elif secure_download "https://ollama.com/install.sh" /tmp/ollama-install.sh >> "$LOG_FILE" 2>&1 \
+    && sudo sh /tmp/ollama-install.sh >> "$LOG_FILE" 2>&1; then
+    log_ok
+  else
+    log_fail "standalone" "ollama" "install script failed"
+  fi
+  rm -f /tmp/ollama-install.sh
 else
   log_fail "pkg-manager" "apt-update" "apt-get update failed"
   echo "apt-get update failed; aborting install. See $LOG_FILE for details."
@@ -168,30 +188,7 @@ else
 fi
 
 echo ""
-echo "[3/6] Writing safe shell aliases and terminal reference"
-BASHRC_ALIAS_BLOCK="$(mktemp)"
-cat > "$BASHRC_ALIAS_BLOCK" <<'BASHRCEOF'
-
-# Embedded Toolkit aliases
-alias ls='ls --color=auto'
-alias fan='python3 $HOME/Applications/thinkfan-ui/src/main.py'
-alias gpu='sudo intel_gpu_top'
-alias perf="$HOME/system/performance_mode.sh"
-alias bal="$HOME/system/balanced_mode.sh"
-alias eco="$HOME/system/eco_mode.sh"
-alias status="$HOME/system/status.sh"
-BASHRCEOF
-
-if ! grep -q "# Embedded Toolkit aliases" "$USER_HOME/.bashrc" 2>/dev/null; then
-  if run_as_target_user touch "$USER_HOME/.bashrc" \
-    && cat "$BASHRC_ALIAS_BLOCK" | run_as_target_user tee -a "$USER_HOME/.bashrc" >/dev/null; then
-    report_file_write ".bashrc embedded alias block" "$USER_HOME/.bashrc"
-  else
-    log_fail "config" ".bashrc embedded alias block" "failed to append alias block"
-  fi
-fi
-rm -f "$BASHRC_ALIAS_BLOCK"
-
+echo "[3/6] Writing terminal reference"
 cp -f "$SCRIPT_DIR/terminal-template.txt" "$USER_HOME/terminal.txt"
 report_file_write "terminal.txt" "$USER_HOME/terminal.txt"
 
@@ -321,7 +318,6 @@ fi
 
 if [ "$(id -u)" -eq 0 ] && [ "$TARGET_USER" != "root" ]; then
   chown -R "$TARGET_USER:$TARGET_USER" "$WORK_DIR" "$USER_HOME/.config/nvim" "$USER_HOME/.config/ranger" "$USER_HOME/.config/btop" 2>/dev/null || true
-  [ -f "$USER_HOME/.bashrc" ] && chown "$TARGET_USER:$TARGET_USER" "$USER_HOME/.bashrc" 2>/dev/null || true
   [ -f "$USER_HOME/.tmux.conf" ] && chown "$TARGET_USER:$TARGET_USER" "$USER_HOME/.tmux.conf" 2>/dev/null || true
   [ -f "$USER_HOME/terminal.txt" ] && chown "$TARGET_USER:$TARGET_USER" "$USER_HOME/terminal.txt" 2>/dev/null || true
   [ -d "$USER_HOME/.config/xfce4" ] && chown -R "$TARGET_USER:$TARGET_USER" "$USER_HOME/.config/xfce4" 2>/dev/null || true
