@@ -219,7 +219,7 @@ USAGE
 2. Make script executable:
    `chmod +x ./embedded_toolkit.sh`
 3. Run:
-   `./embedded_toolkit.sh`
+   `sudo ./embedded_toolkit.sh`
 
 SUPPLY-CHAIN SAFETY
 -------------------
