@@ -66,26 +66,26 @@ zstd
 # THIRD-PARTY / EXTRA TOOLING (OPTIONAL)
 ########################################################################
 
-code                      # VS Code
-signal-desktop            # Signal Desktop
-mullvad-vpn               # Mullvad VPN
-google-chrome-stable      # Google Chrome
+generic-code-editor
+generic-messaging-client
+generic-vpn-client
+generic-web-browser
 
 ########################################################################
 # STANDALONE / WEB INSTALLS
 ########################################################################
 
 nvim (official binary tarball)
-ollama
-tgpt
-h-m-m
+local-llm-runtime
+terminal-ai-client
+terminal-tutorial-tool
 
 ########################################################################
 # NPM GLOBALS
 ########################################################################
 
-wrangler
-mapscii
+cloud-deployment-cli
+terminal-map-tool
 
 ########################################################################
 # PYTHON / PIPX
@@ -97,9 +97,9 @@ numpy
 # BUILD-FROM-SOURCE / HARDWARE TOOLING
 ########################################################################
 
-serialplot
-thinkfan-ui
-urh
+serial-plotter
+fan-control-ui
+rf-analysis-tool
 
 ########################################################################
 # REMOVED FROM PUBLIC VERSION

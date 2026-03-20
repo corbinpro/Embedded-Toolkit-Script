@@ -5,7 +5,7 @@
   <property name="background-mode" type="string" value="TERMINAL_BACKGROUND_TRANSPARENT"/>
   <property name="background-darkness" type="double" value="0.78000000000000003"/>
   <property name="color-background-vary" type="bool" value="false"/>
-  <property name="misc-show-unsafe-paste-dialog" type="bool" value="false"/>
+  <property name="misc-show-unsafe-paste-dialog" type="bool" value="true"/>
   <property name="misc-menubar-default" type="bool" value="false"/>
   <property name="misc-borders-default" type="bool" value="true"/>
   <property name="font-allow-bold" type="bool" value="true"/>
